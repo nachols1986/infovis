@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboards &amp; Visualizaciones — José Ignacio López Sáez</title>
+  <meta name="description" content="Catálogo de tableros interactivos en Power BI, Tableau y visualizaciones de datos usados en proyectos y docencia universitaria.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,-apple-system,sans-serif' font-size='24' font-weight='700' letter-spacing='-1'%3EJLS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-dark: #1d1d1f;
+      --ink: #1d1d1f;
+      --ink-muted: #515154;
+      --ink-subtle: #6e6e73;
+      --line: rgba(29, 29, 31, 0.09);
+      --accent: #0071e3;
+      --accent-hover: #0058b0;
+      --pbi-bg: #fff6db;
+      --pbi-fg: #7a5200;
+      --tab-bg: #e8f1fc;
+      --tab-fg: #124a8c;
+      --web-bg: #eef0f3;
+      --web-fg: #3a3a3e;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    p {
+      text-wrap: pretty;
+      margin: 0;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-top: 14px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-dark);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--ink);
+      background: rgba(29, 29, 31, 0.05);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      padding: 3px;
+      background: rgba(29, 29, 31, 0.06);
+      border-radius: var(--radius-pill);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 44px);
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      font-weight: 700;
+      max-width: 18ch;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      color: var(--ink-muted);
+      font-size: 1.03rem;
+      max-width: 62ch;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+    }
+
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: rgba(29, 29, 31, 0.22);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--surface-dark);
+      border-color: var(--surface-dark);
+      color: #ffffff;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .section-block {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-inline: 2px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      container-type: inline-size;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .card:has(a.card-link) {
+      position: relative;
+    }
+
+    .card a.card-link {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .card a.card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .card a.card-link:focus-visible {
+      outline: none;
+    }
+
+    .card:has(a.card-link:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card:has(a.card-link:hover) {
+      border-color: rgba(0, 113, 227, 0.45);
+    }
+
+    .card:has(a.card-link) a:not(.card-link),
+    .card:has(a.card-link) button {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card {
+        transition: transform 180ms ease, border-color 180ms ease;
+      }
+      .card:has(a.card-link:hover) {
+        transform: translateY(-2px);
+      }
+    }
+
+    .card header {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .badge-pbi { background: var(--pbi-bg); color: var(--pbi-fg); }
+    .badge-tab { background: var(--tab-bg); color: var(--tab-fg); }
+    .badge-web { background: var(--web-bg); color: var(--web-fg); }
+
+    .card-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 650;
+    }
+
+    .card > p {
+      color: var(--ink-muted);
+      font-size: 0.91rem;
+      line-height: 1.5;
+    }
+
+    .card footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .open-hint {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      background: var(--surface-dark);
+      border-color: var(--surface-dark);
+      color: #ffffff;
+    }
+
+    .copy-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-dark);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+    }
+
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .site-footer {
+      margin: 44px 0 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--ink-subtle);
+    }
+
+    .site-footer a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: var(--accent);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .nav-link.hide-sm {
+        display: none;
+      }
+      .search-wrap {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="https://nachols1986.github.io/">
+          <span class="brand-mark" aria-hidden="true">JLS</span>
+          <span>José Ignacio López Sáez</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="nav-link hide-sm" href="https://nachols1986.github.io/" data-i18n="nav.portfolio">Portfolio</a>
+          <a class="nav-link" href="https://github.com/nachols1986/infovis" target="_blank" rel="noopener">GitHub</a>
+          <div class="lang-toggle" role="group" aria-label="Idioma">
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <h1 data-i18n-html="hero.title">Dashboards y <span class="accent">visualizaciones</span>.</h1>
+          </div>
+          <div class="hero-stats" aria-label="Resumen">
+            <span class="stat-pill" id="stat-total">35 dashboards</span>
+            <span class="stat-pill">Power BI · Tableau · Web</span>
+          </div>
+        </div>
+        <p class="hero-sub" data-i18n="hero.sub">
+          Catálogo curado de tableros interactivos de proyectos profesionales, análisis de datos públicos y ejemplos en vivo utilizados en clases de ITBA y UCES.
+        </p>
+      </div>
+    </section>
+
+    <section aria-label="Filtros y búsqueda">
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Categorías">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="featured" aria-pressed="false" data-i18n="filter.featured">Destacados</button>
+          <button type="button" class="filter-btn" data-filter="teaching" aria-pressed="false" data-i18n="filter.teaching">Clases</button>
+          <button type="button" class="filter-btn" data-filter="aviation" aria-pressed="false" data-i18n="filter.aviation">Aerocomercial</button>
+          <button type="button" class="filter-btn" data-filter="public" aria-pressed="false" data-i18n="filter.public">Movilidad &amp; Públicos</button>
+          <button type="button" class="filter-btn" data-filter="archive" aria-pressed="false" data-i18n="filter.archive">Archivo</button>
+        </div>
+        <div class="search-wrap">
+          <label class="sr-only" for="search-input" data-i18n="search.label">Buscar dashboard</label>
+          <input id="search-input" class="search-input" type="search" placeholder="Buscar por tema o herramienta..." autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <div id="catalog"></div>
+
+    <div id="empty-state" class="empty-state" role="status">
+      <p data-i18n="empty">No se encontraron tableros con ese criterio.</p>
+    </div>
+  </main>
+
+  <footer class="container site-footer">
+    <span>José Ignacio López Sáez · Buenos Aires</span>
+    <span>
+      <a href="https://nachols1986.github.io/" data-i18n="footer.back">Volver al portfolio</a> ·
+      <a href="https://www.linkedin.com/in/joseignaciolopezsaez/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/nachols1986" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ITEMS = [
+      // Destacados
+      {
+        file: "Tablero_A%C3%B1oMovil.html",
+        cat: "featured",
+        tool: "Power BI",
+        es: { title: "Vuelos Argentina — Año Móvil", desc: "Seguimiento ejecutivo de la actividad aerocomercial argentina (ANAC): pasajeros, vuelos, aerolíneas y aeropuertos." },
+        en: { title: "Argentina Flights — Rolling Year", desc: "Executive tracking of Argentina's commercial aviation activity (ANAC): passengers, flights, airlines, and airports." }
+      },
+      {
+        file: "czech_bank.html",
+        cat: "featured",
+        tool: "Power BI",
+        es: { title: "Actividad Bancaria — Czech Bank", desc: "Caso de estudio de visualización exploratoria sobre cuentas, préstamos, tarjetas y comportamiento financiero real." },
+        en: { title: "Banking Activity — Czech Bank", desc: "Exploratory visualization case study covering accounts, loans, cards, and real retail banking behavior." }
+      },
+      {
+        file: "tablero_covid.html",
+        cat: "featured",
+        tool: "Power BI",
+        es: { title: "Seguimiento COVID-19 Argentina", desc: "Series temporales de casos confirmados, fallecimientos y comparativas por provincia y grupo etario." },
+        en: { title: "Argentina COVID-19 Tracker", desc: "Time-series dashboard of confirmed cases, fatalities, and comparisons across provinces and age groups." }
+      },
+      {
+        file: "airport_delays.html",
+        cat: "featured",
+        tool: "Power BI",
+        es: { title: "Predicción de Demoras Aéreas (MLE)", desc: "Dashboard de monitoreo y resultados del proyecto de Machine Learning Engineering sobre demoras de vuelos." },
+        en: { title: "Flight Delay Prediction (MLE)", desc: "Monitoring and results dashboard for the Machine Learning Engineering flight delay project." }
+      },
+      {
+        file: "performance_analytics.html",
+        cat: "featured",
+        tool: "Power BI",
+        es: { title: "People Analytics — TIF ITBA", desc: "Tablero de analítica de personas, desempeño e indicadores organizacionales desarrollado como trabajo integrador." },
+        en: { title: "People Analytics — ITBA Capstone", desc: "Workforce, performance, and organizational KPIs dashboard built for the ITBA capstone project." }
+      },
+
+      // Clases
+      {
+        file: "tablero_ejemplo_itba.html",
+        cat: "teaching",
+        tool: "Power BI",
+        es: { title: "Ejemplo de Tablero — ITBA", desc: "Tablero de referencia utilizado en clases de Analítica Descriptiva y Control de Gestión en ITBA." },
+        en: { title: "Sample Dashboard — ITBA", desc: "Reference dashboard used in Descriptive Analytics and Management Control courses at ITBA." }
+      },
+      {
+        file: "ejemplo_uces.html",
+        cat: "teaching",
+        tool: "Power BI",
+        es: { title: "Ejemplo Dashboard — UCES", desc: "Caso práctico de Business Intelligence y seguimiento de KPIs utilizado en cursos de UCES." },
+        en: { title: "Sample Dashboard — UCES", desc: "Practical Business Intelligence and KPI tracking case used in UCES classes." }
+      },
+      {
+        file: "ejemplo_powerbi.html",
+        cat: "teaching",
+        tool: "Power BI",
+        es: { title: "Ejemplo Power BI", desc: "Demostración en vivo de modelado, interactividad y buenas prácticas de diseño en Power BI." },
+        en: { title: "Power BI Demo", desc: "Live classroom demo showcasing modeling, cross-filtering, and dashboard design practices." }
+      },
+      {
+        file: "ejemplo_tablero.html",
+        cat: "teaching",
+        tool: "Power BI",
+        es: { title: "Ejemplo Tablero Ejecutivo", desc: "Plantilla práctica para mostrar jerarquía visual, tarjetas de KPI y lectura gerencial." },
+        en: { title: "Executive Layout Sample", desc: "Teaching example illustrating visual hierarchy, KPI cards, and executive readability." }
+      },
+      {
+        file: "Ejercicio2.html",
+        cat: "teaching",
+        tool: "Power BI",
+        es: { title: "Ejercicio Práctico 2", desc: "Resolución interactiva de ejercicio de visualización de datos y control de gestión." },
+        en: { title: "Practice Exercise 2", desc: "Interactive walkthrough for a data visualization and management control exercise." }
+      },
+
+      // Aerocomercial
+      {
+        file: "Tablero_Frecuencias.html",
+        cat: "aviation",
+        tool: "Power BI",
+        es: { title: "Frecuencias Aerocomerciales ANAC", desc: "Análisis de frecuencias de vuelos y evolución en formato año móvil por ruta y operador." },
+        en: { title: "ANAC Flight Frequencies", desc: "Rolling-year analysis of scheduled flight frequencies by route and airline." }
+      },
+      {
+        file: "RutasInteriorCabotaje.html",
+        cat: "aviation",
+        tool: "Power BI",
+        es: { title: "Rutas del Interior — Cabotaje", desc: "Evolución histórica de rutas federales y conectividad aérea sin pasar por Buenos Aires." },
+        en: { title: "Domestic Regional Routes", desc: "Historical evolution of federal domestic routes and regional air connectivity." }
+      },
+      {
+        file: "VuelosAprobados.html",
+        cat: "aviation",
+        tool: "Power BI",
+        es: { title: "Vuelos Aprobados", desc: "Seguimiento de vuelos especiales y programación aprobada por origen, destino y aerolínea." },
+        en: { title: "Approved Flights", desc: "Tracking of approved flight schedules by origin, destination, and carrier." }
+      },
+      {
+        file: "Tablero12m.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Aeropuertos EANA — 12 Meses", desc: "Indicadores de tráfico aéreo en red de aeropuertos argentinos bajo formato de 12 meses móviles." },
+        en: { title: "EANA Airports — 12 Months", desc: "Rolling 12-month air traffic indicators across the Argentine airport network." }
+      },
+      {
+        file: "TableroUsoWPsAM.html",
+        cat: "aviation",
+        tool: "Power BI",
+        es: { title: "Uso de Waypoints — Año Móvil", desc: "Monitoreo operativo de utilización de puntos de notificación aérea en el espacio argentino." },
+        en: { title: "Waypoints Usage — Rolling Year", desc: "Operational monitoring of airspace waypoint utilization across Argentina." }
+      },
+      {
+        file: "FronterasArgentina.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Fronteras Aéreas de Argentina", desc: "Visualización de flujos internacionales de entrada y salida por corredores fronterizos." },
+        en: { title: "Argentina Air Borders", desc: "International inbound and outbound aviation flows across border corridors." }
+      },
+      {
+        file: "MovPaxHist.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Movimientos y Pasajeros Históricos", desc: "Serie histórica comparada de vuelos operados y pasajeros transportados." },
+        en: { title: "Historical Movements & Passengers", desc: "Long-term historical series comparing aircraft movements and passengers." }
+      },
+      {
+        file: "PasajerosDiaSemana.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Pasajeros por Día de la Semana", desc: "Patrones semanales de demanda aérea para planificación de capacidad y operación." },
+        en: { title: "Passengers by Day of Week", desc: "Weekly air demand seasonality patterns for capacity and operations planning." }
+      },
+      {
+        file: "RankingPasajeros.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Ranking de Pasajeros", desc: "Clasificación interactiva de aeropuertos y rutas por volumen de pasajeros." },
+        en: { title: "Passenger Ranking", desc: "Interactive ranking of airports and routes by passenger volume." }
+      },
+      {
+        file: "RankingMovimientos.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Ranking de Movimientos", desc: "Comparativa de aeropuertos según cantidad de despegues y aterrizajes." },
+        en: { title: "Aircraft Movements Ranking", desc: "Airport ranking by total takeoffs and landings." }
+      },
+      {
+        file: "marketshare.html",
+        cat: "aviation",
+        tool: "Tableau",
+        es: { title: "Market Share Aerocomercial", desc: "Evolución de participación de mercado por aerolínea en cabotaje e internacional." },
+        en: { title: "Aviation Market Share", desc: "Airline market share evolution across domestic and international segments." }
+      },
+
+      // Movilidad y Datos Públicos
+      {
+        file: "Tablero_Movilidad.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Movilidad CABA y AMBA", desc: "Principales indicadores de circulación vehicular, transporte público y movilidad metropolitana." },
+        en: { title: "Buenos Aires & AMBA Mobility", desc: "Key indicators for traffic flow, public transit, and metropolitan mobility." }
+      },
+      {
+        file: "Seguimiento_SSGM.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Tablero Seguimiento SSGM", desc: "Tablero gerencial con KPIs de gestión de movilidad y variaciones mes a mes y año a año." },
+        en: { title: "SSGM Executive Tracking", desc: "Management KPIs for urban mobility with MoM and YoY performance tracking." }
+      },
+      {
+        file: "Tablero_Ecobici_Diario.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Ecobici GCBA — Diario", desc: "Seguimiento diario de viajes, estaciones activas y demanda del sistema público de bicicletas." },
+        en: { title: "Ecobici Daily Tracker", desc: "Daily trips, active stations, and demand across Buenos Aires' bike-share network." }
+      },
+      {
+        file: "operacion_ecobici.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Operación Diaria Ecobici", desc: "Indicadores operativos de disponibilidad, balanceo y uso por franja horaria." },
+        en: { title: "Ecobici Daily Operations", desc: "Operational metrics on bike availability, rebalancing, and hourly usage." }
+      },
+      {
+        file: "Tablero_Residuos.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Movilidad vs. Residuos", desc: "Cruce de series de movilidad urbana con generación y recolección de residuos en la ciudad." },
+        en: { title: "Mobility vs. Urban Waste", desc: "Cross-analysis of urban mobility activity against city waste collection metrics." }
+      },
+      {
+        file: "bataxi.html",
+        cat: "public",
+        tool: "Tableau",
+        es: { title: "BA Taxi", desc: "Visualización de viajes y métricas operativas del sistema BA Taxi en la Ciudad de Buenos Aires." },
+        en: { title: "BA Taxi", desc: "Trip patterns and operational metrics for Buenos Aires' BA Taxi platform." }
+      },
+      {
+        file: "Tablero_Coronavirus.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "CABA — Coronavirus", desc: "Seguimiento de indicadores sanitarios y evolución epidemiológica en la Ciudad de Buenos Aires." },
+        en: { title: "Buenos Aires COVID-19", desc: "Epidemiological tracking and health indicators for the City of Buenos Aires." }
+      },
+      {
+        file: "Tablero_Google.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "COVID-19 Community Mobility Reports", desc: "Lectura interactiva de los reportes de movilidad comunitaria de Google por categoría." },
+        en: { title: "COVID-19 Community Mobility Reports", desc: "Interactive exploration of Google's Community Mobility Reports by place category." }
+      },
+      {
+        file: "ResultadosPASO19.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Resultados PASO 2019", desc: "Análisis territorial de resultados electorales de las PASO 2019 en Argentina." },
+        en: { title: "Argentina PASO 2019 Results", desc: "Territorial analysis of Argentina's 2019 primary election results." }
+      },
+      {
+        file: "Padron_1.html",
+        cat: "public",
+        tool: "Power BI",
+        es: { title: "Padrón Electoral Argentina 2019", desc: "Distribución demográfica y geográfica del padrón electoral nacional." },
+        en: { title: "Argentina Electoral Roll 2019", desc: "Demographic and geographic breakdown of the national electoral roll." }
+      },
+
+      // Archivo
+      {
+        file: "monitor_semanal.html",
+        cat: "archive",
+        tool: "Power BI",
+        es: { title: "Monitor Semanal", desc: "Seguimiento semanal de indicadores clave y tendencias operativas." },
+        en: { title: "Weekly Monitor", desc: "Weekly tracking of key indicators and operational trends." }
+      },
+      {
+        file: "dashboard_savetic.html",
+        cat: "archive",
+        tool: "Power BI",
+        es: { title: "Dashboard Savetic", desc: "Prototipo de tablero de seguimiento analítico y comercial." },
+        en: { title: "Savetic Dashboard", desc: "Analytical and commercial tracking dashboard prototype." }
+      },
+      {
+        file: "timeline.html",
+        cat: "archive",
+        tool: "Web",
+        es: { title: "Línea de Tiempo Profesional (TimelineJS)", desc: "Visualización cronológica interactiva construida con KnightLab TimelineJS." },
+        en: { title: "Career Timeline (TimelineJS)", desc: "Interactive chronological visualization built with KnightLab TimelineJS." }
+      },
+      {
+        file: "tableros2017.html",
+        cat: "archive",
+        tool: "Tableau",
+        es: { title: "Tableros 2017 — Archivo Tableau", desc: "Compilado histórico de visualizaciones aerocomerciales publicadas en 2017." },
+        en: { title: "2017 Dashboards — Tableau Archive", desc: "Historical archive of aviation visualizations published in 2017." }
+      }
+    ];
+
+    const SECTIONS = [
+      { id: "featured", es: "Destacados", en: "Featured" },
+      { id: "teaching", es: "Ejemplos para clases", en: "Teaching examples" },
+      { id: "aviation", es: "Sector aerocomercial", en: "Commercial aviation" },
+      { id: "public", es: "Movilidad y datos públicos", en: "Urban mobility & public data" },
+      { id: "archive", es: "Archivo", en: "Archive" }
+    ];
+
+    const UI = {
+      es: {
+        "nav.portfolio": "Portfolio",
+        "hero.title": 'Dashboards y <span class="accent">visualizaciones</span>.',
+        "hero.sub": "Catálogo curado de tableros interactivos de proyectos profesionales, análisis de datos públicos y ejemplos en vivo utilizados en clases de ITBA y UCES.",
+        "filter.all": "Todos",
+        "filter.featured": "Destacados",
+        "filter.teaching": "Clases",
+        "filter.aviation": "Aerocomercial",
+        "filter.public": "Movilidad & Públicos",
+        "filter.archive": "Archivo",
+        "search.label": "Buscar dashboard",
+        "search.placeholder": "Buscar por tema o herramienta...",
+        "empty": "No se encontraron tableros con ese criterio.",
+        "footer.back": "Volver al portfolio",
+        open: "Abrir tablero →",
+        copy: "Copiar URL",
+        copied: "Enlace copiado al portapapeles",
+        dashboards: "dashboards"
+      },
+      en: {
+        "nav.portfolio": "Portfolio",
+        "hero.title": 'Dashboards &amp; <span class="accent">visualizations</span>.',
+        "hero.sub": "Curated catalog of interactive Power BI and Tableau dashboards across industry work, public-data projects, and live examples used in ITBA and UCES classes.",
+        "filter.all": "All",
+        "filter.featured": "Featured",
+        "filter.teaching": "Teaching",
+        "filter.aviation": "Aviation",
+        "filter.public": "Mobility & Public",
+        "filter.archive": "Archive",
+        "search.label": "Search dashboard",
+        "search.placeholder": "Search by topic or tool...",
+        "empty": "No dashboards match your search.",
+        "footer.back": "Back to portfolio",
+        open: "Open dashboard →",
+        copy: "Copy URL",
+        copied: "Link copied to clipboard",
+        dashboards: "dashboards"
+      }
+    };
+
+    const detectLang = () => {
+      const saved = localStorage.getItem("infovis-lang");
+      if (saved === "es" || saved === "en") return saved;
+      return (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+    };
+
+    let state = { lang: detectLang(), filter: "all", query: "" };
+    let toastTimer = null;
+    let copyCount = 0;
+
+    const catalogEl = document.getElementById("catalog");
+    const emptyEl = document.getElementById("empty-state");
+    const searchEl = document.getElementById("search-input");
+    const statTotalEl = document.getElementById("stat-total");
+    const toastEl = document.getElementById("copy-toast");
+
+    const badgeClass = (tool) => {
+      if (tool === "Power BI") return "badge badge-pbi";
+      if (tool === "Tableau") return "badge badge-tab";
+      return "badge badge-web";
+    };
+
+    const showToast = (msg) => {
+      copyCount += 1;
+      toastEl.textContent = msg + (copyCount % 2 === 0 ? "\u00A0" : "");
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
+    };
+
+    const applyI18n = () => {
+      const dict = UI[state.lang];
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      searchEl.placeholder = dict["search.placeholder"];
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
+      });
+    };
+
+    const render = () => {
+      const dict = UI[state.lang];
+      const q = state.query.trim().toLowerCase();
+      const filtered = ITEMS.filter((item) => {
+        if (state.filter !== "all" && item.cat !== state.filter) return false;
+        if (!q) return true;
+        const copy = item[state.lang];
+        return (
+          copy.title.toLowerCase().includes(q) ||
+          copy.desc.toLowerCase().includes(q) ||
+          item.tool.toLowerCase().includes(q)
+        );
+      });
+
+      statTotalEl.textContent = `${filtered.length} ${dict.dashboards}`;
+      catalogEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyEl.classList.add("is-visible");
+        return;
+      }
+      emptyEl.classList.remove("is-visible");
+
+      const visibleSections = state.filter === "all"
+        ? SECTIONS
+        : SECTIONS.filter((s) => s.id === state.filter);
+
+      visibleSections.forEach((sec) => {
+        const secItems = filtered.filter((i) => i.cat === sec.id);
+        if (!secItems.length) return;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "section-block";
+
+        const head = document.createElement("div");
+        head.className = "section-head";
+        head.innerHTML = `<h2>${sec[state.lang]}</h2><span class="section-count">${secItems.length}</span>`;
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        secItems.forEach((item) => {
+          const copy = item[state.lang];
+          const fullUrl = new URL(item.file, window.location.href).href;
+
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const header = document.createElement("header");
+          const meta = document.createElement("div");
+          meta.className = "card-meta";
+
+          const badge = document.createElement("span");
+          badge.className = badgeClass(item.tool);
+          badge.textContent = item.tool;
+
+          const cat = document.createElement("span");
+          cat.className = "card-cat";
+          cat.textContent = sec[state.lang];
+
+          meta.append(badge, cat);
+
+          const h3 = document.createElement("h3");
+          const link = document.createElement("a");
+          link.className = "card-link";
+          link.href = item.file;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = copy.title;
+          h3.appendChild(link);
+
+          header.append(meta, h3);
+
+          const p = document.createElement("p");
+          p.textContent = copy.desc;
+
+          const footer = document.createElement("footer");
+          const hint = document.createElement("span");
+          hint.className = "open-hint";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = dict.open;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "copy-btn";
+          copyBtn.textContent = dict.copy;
+          copyBtn.setAttribute("aria-label", `${dict.copy}: ${copy.title}`);
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(fullUrl);
+              showToast(dict.copied);
+            } catch {
+              showToast(fullUrl);
+            }
+          });
+
+          footer.append(hint, copyBtn);
+          card.append(header, p, footer);
+          grid.appendChild(card);
+        });
+
+        sectionEl.append(head, grid);
+        catalogEl.appendChild(sectionEl);
+      });
+    };
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        render();
+      });
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        localStorage.setItem("infovis-lang", state.lang);
+        applyI18n();
+        render();
+      });
+    });
+
+    searchEl.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    applyI18n();
+    render();
+  </script>
+</body>
+</html>
